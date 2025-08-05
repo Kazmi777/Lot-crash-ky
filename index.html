@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head><title>Lot Crash KY</title></head>
+<body>
+<h1>Lot Crash Game</h1>
+<p>Balance: <span id="balance">10000</span></p>
+<input id="bet" placeholder="Enter bet amount" />
+<button onclick="start()">Start</button>
+<button onclick="cashout()">Cashout</button>
+<p id="status"></p>
+<p id="multiplier">1.00x</p>
+
+<script>
+let balance = 10000, bet = 0, multi = 1.0, crashAt, game;
+function start() {
+  bet = parseInt(document.getElementById("bet").value);
+  if (!bet || bet > balance) return alert("Invalid Bet");
+  balance -= bet;
+  document.getElementById("balance").textContent = balance;
+  multi = 1.0;
+  crashAt = (Math.random() * 4 + 1).toFixed(2);
+  game = setInterval(() => {
+    multi += 0.1;
+    document.getElementById("multiplier").textContent = multi.toFixed(2) + "x";
+    if (multi >= crashAt) {
+      clearInterval(game);
+      document.getElementById("status").textContent = "Crashed at " + crashAt + "x — You lost!";
+    }
+  }, 100);
+}
+function cashout() {
+  clearInterval(game);
+  let win = Math.floor(bet * multi);
+  balance += win;
+  document.getElementById("balance").textContent = balance;
+  document.getElementById("status").textContent = "You cashed out at " + multi.toFixed(2) + "x and won " + win;
+}
+</script>
+</body>
+</html>
